@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 
 void trocar(int* a, int* b) {
     int aux = *a;
@@ -8,10 +9,17 @@ void trocar(int* a, int* b) {
 }
 
 void bubble_sort(int vetor[], int tamanho) {
-    for(int i = 1; i < tamanho; i++)
+    bool trocou = false;
+
+    for(int i = 1; i < tamanho; i++) {
+        if(trocou) return;
+
         for(int j = 0; j < (tamanho - i); j++)
-            if(vetor[j] > vetor[j + 1])
+            if(vetor[j] > vetor[j + 1]) {
+                trocou = true;
                 trocar(&vetor[j], &vetor[j + 1]);
+            }
+    }
 }
 
 int main() {
